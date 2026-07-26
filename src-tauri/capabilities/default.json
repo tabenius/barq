@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window may use core APIs and the file dialogs. Saving and opening files is authorised by the user picking a path in the dialog, so the app needs no filesystem scope of its own.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "dialog:allow-save",
+    "dialog:allow-open",
+    "dialog:allow-message"
+  ]
+}

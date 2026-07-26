@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>barq</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230e6ba8'/%3E%3Cg fill='white'%3E%3Cpath d='M4 4h6v6H4z M6 6v2h2V6z' fill-rule='evenodd'/%3E%3Cpath d='M14 4h6v6h-6z M16 6v2h2V6z' fill-rule='evenodd'/%3E%3Cpath d='M4 14h6v6H4z M6 16v2h2v-2z' fill-rule='evenodd'/%3E%3Crect x='14' y='14' width='2' height='2'/%3E%3Crect x='18' y='14' width='2' height='2'/%3E%3Crect x='16' y='16' width='2' height='2'/%3E%3Crect x='14' y='18' width='2' height='2'/%3E%3Crect x='18' y='18' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the workspace</a>
+
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M2 2h7v7H2z M4 4v3h3V4z" fill-rule="evenodd"/>
+        <path d="M15 2h7v7h-7z M17 4v3h3V4z" fill-rule="evenodd"/>
+        <path d="M2 15h7v7H2z M4 17v3h3v-3z" fill-rule="evenodd"/>
+        <path d="M11 2h2v2h-2z M13 5h2v2h-2z M11 8h2v2h-2z M2 11h2v2H2z M5 11h2v2H5z M11 11h2v2h-2z M16 11h2v2h-2z M20 11h2v2h-2z M11 14h2v2h-2z M11 20h2v2h-2z"/>
+        <path d="M14 14h8v8h-8z" opacity=".28"/>
+        <path d="M15 15h2v2h-2z M19 15h2v2h-2z M17 17h2v2h-2z M15 19h2v2h-2z M19 19h2v2h-2z"/>
+      </svg>
+      <span class="brand__name">barq</span>
+    </div>
+
+    <nav class="tabs" aria-label="Mode">
+      <button class="tab is-active" data-tab="create" aria-current="page">Create</button>
+      <button class="tab" data-tab="scan">Scan</button>
+    </nav>
+
+    <button class="api-pill" id="api-pill" type="button" title="Show the JSON API details">
+      <span class="api-pill__dot" aria-hidden="true"></span>
+      <span id="api-pill-text">API…</span>
+    </button>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <!-- ============================ CREATE ============================ -->
+    <section class="panel panel--create" data-panel="create">
+
+      <div class="column column--controls" role="region" aria-label="Symbol settings">
+        <div class="field">
+          <label class="field__label" for="data">Payload</label>
+          <textarea id="data" rows="3" spellcheck="false"
+                    placeholder="https://example.com">https://example.com</textarea>
+          <p class="field__note" id="input-rule"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="symbology">Symbology</label>
+          <select id="symbology"></select>
+          <p class="field__note" id="symbology-note"></p>
+        </div>
+
+        <div class="field field--inline" id="ecc-field">
+          <label class="field__label" for="ecc">Error correction</label>
+          <div id="ecc-holder"></div>
+          <p class="field__note" id="ecc-note"></p>
+        </div>
+
+        <div class="field" id="linear-field">
+          <label class="stack">
+            <span class="field__sub">Bar height <output id="bar-out">60</output> modules</span>
+            <input type="range" id="bar-height" min="10" max="200" step="5" value="60">
+          </label>
+          <label class="field__toggle spaced" id="hri-field">
+            <input type="checkbox" id="hri" checked>
+            <span>Show the human-readable text</span>
+          </label>
+        </div>
+
+        <details class="group" id="encoder-options">
+          <summary class="group__summary">Encoder options</summary>
+          <div class="group__body" id="encoder-body"></div>
+        </details>
+
+        <h2 class="column__heading">Design</h2>
+
+        <div class="field">
+          <span class="field__label" id="preset-label">Preset</span>
+          <div class="chips" id="presets" role="group" aria-labelledby="preset-label"></div>
+        </div>
+
+        <div class="field grid-2">
+          <div>
+            <label class="field__label" for="fg">Modules</label>
+            <div class="color-row">
+              <input type="color" id="fg-swatch" value="#000000" aria-label="Module colour picker">
+              <input type="text" id="fg" value="#000000" spellcheck="false">
+            </div>
+          </div>
+          <div>
+            <label class="field__label" for="bg">Background</label>
+            <div class="color-row">
+              <input type="color" id="bg-swatch" value="#ffffff" aria-label="Background colour picker">
+              <input type="text" id="bg" value="#ffffff" spellcheck="false">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__toggle">
+            <input type="checkbox" id="gradient-on">
+            <span>Gradient modules</span>
+          </label>
+          <div class="grid-3 gradient-row" id="gradient-row" hidden>
+            <input type="color" id="grad-a" value="#0e6ba8" aria-label="Gradient start colour">
+            <input type="color" id="grad-b" value="#0ad1c8" aria-label="Gradient end colour">
+            <label class="stack">
+              <span class="field__sub">Angle</span>
+              <input type="number" id="grad-angle" value="45" min="0" max="360" step="5">
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="shape-field">
+          <label class="field__label" for="shape">Module shape</label>
+          <select id="shape"></select>
+        </div>
+
+        <div class="field grid-2" id="shape-tuning">
+          <label class="stack">
+            <span class="field__sub">Gap <output id="gap-out">0.00</output></span>
+            <input type="range" id="gap" min="0" max="0.3" step="0.01" value="0">
+          </label>
+          <label class="stack">
+            <span class="field__sub">Radius <output id="radius-out">0.25</output></span>
+            <input type="range" id="radius" min="0" max="0.5" step="0.05" value="0.25">
+          </label>
+        </div>
+
+        <details class="group" id="finder-group">
+          <summary class="group__summary">QR eyes</summary>
+          <div class="group__body">
+            <label class="field__label" for="finder-shape">Shape</label>
+            <select id="finder-shape"></select>
+            <div class="grid-2 spaced">
+              <label class="stack">
+                <span class="field__sub">Ring</span>
+                <div class="color-row">
+                  <input type="color" id="ring-swatch" value="#000000" aria-label="Eye ring colour">
+                  <button class="mini" type="button" id="ring-clear">auto</button>
+                </div>
+              </label>
+              <label class="stack">
+                <span class="field__sub">Pupil</span>
+                <div class="color-row">
+                  <input type="color" id="pupil-swatch" value="#000000" aria-label="Eye pupil colour">
+                  <button class="mini" type="button" id="pupil-clear">auto</button>
+                </div>
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <details class="group" id="logo-group">
+          <summary class="group__summary">Logo</summary>
+          <div class="group__body">
+            <div class="row">
+              <button class="btn btn--ghost" type="button" id="logo-pick">Choose image…</button>
+              <button class="btn btn--ghost" type="button" id="logo-clear" disabled>Remove</button>
+            </div>
+            <label class="stack spaced">
+              <span class="field__sub">Size <output id="logo-scale-out">0.20</output></span>
+              <input type="range" id="logo-scale" min="0.05" max="0.4" step="0.01" value="0.2">
+            </label>
+            <label class="field__toggle">
+              <input type="checkbox" id="logo-excavate" checked>
+              <span>Clear the modules underneath</span>
+            </label>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="group__summary">Layout</summary>
+          <div class="group__body">
+            <div class="grid-2">
+              <label class="stack">
+                <span class="field__sub">Scale <output id="scale-out">8</output></span>
+                <input type="range" id="scale" min="1" max="32" step="1" value="8">
+              </label>
+              <label class="stack">
+                <span class="field__sub">Quiet zone <output id="quiet-out">auto</output></span>
+                <input type="range" id="quiet" min="-1" max="20" step="1" value="-1">
+              </label>
+            </div>
+            <label class="field__toggle">
+              <input type="checkbox" id="invert">
+              <span>Invert</span>
+            </label>
+            <div class="field spaced">
+              <span class="field__sub" id="rotate-label">Rotation</span>
+              <div class="chips" id="rotate" role="group" aria-labelledby="rotate-label">
+                <button class="chip is-active" data-rotate="none" type="button">0°</button>
+                <button class="chip" data-rotate="90" type="button">90°</button>
+                <button class="chip" data-rotate="180" type="button">180°</button>
+                <button class="chip" data-rotate="270" type="button">270°</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="group__summary">Card &amp; caption</summary>
+          <div class="group__body">
+            <label class="field__toggle">
+              <input type="checkbox" id="frame-on">
+              <span>Draw a card behind the symbol</span>
+            </label>
+            <label class="stack spaced">
+              <span class="field__sub">Caption</span>
+              <input type="text" id="caption" placeholder="Optional label" spellcheck="false">
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="column column--stage">
+        <div class="stage">
+          <div class="stage__frame" id="stage-frame">
+            <img id="preview" alt="Preview of the generated symbol">
+          </div>
+          <p class="stage__caption" id="stage-caption"></p>
+        </div>
+
+        <div class="export">
+          <div class="export__row">
+            <label class="stack">
+              <span class="field__sub">Format</span>
+              <select id="format"></select>
+            </label>
+            <label class="stack" id="raster-width-field">
+              <span class="field__sub">Width (px)</span>
+              <input type="number" id="raster-width" placeholder="auto" min="16" max="20000">
+            </label>
+          </div>
+          <div class="export__row">
+            <button class="btn btn--primary" type="button" id="save">Save…</button>
+            <button class="btn" type="button" id="copy-image">Copy image</button>
+            <button class="btn" type="button" id="copy-text">Copy source</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="column column--inspector" role="region" aria-label="Symbol details">
+        <h2 class="column__heading">Readout</h2>
+        <dl class="readout" id="metrics"></dl>
+
+        <h2 class="column__heading">Checks</h2>
+        <ul class="checks" id="warnings"></ul>
+
+        <h2 class="column__heading">Request</h2>
+        <p class="column__note">The exact JSON this preview was built from. Post it to
+          <code>/v1/encode</code> and you get the same bytes.</p>
+        <pre class="code" id="request-json"></pre>
+        <button class="btn btn--ghost btn--block" type="button" id="copy-request">Copy request</button>
+      </div>
+    </section>
+
+    <!-- ============================= SCAN ============================= -->
+    <section class="panel panel--scan" data-panel="scan" hidden>
+      <div class="column column--stage">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button"
+             aria-label="Drop an image here, or press Enter to browse">
+          <div class="dropzone__inner">
+            <svg class="dropzone__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="dropzone__title">Drop an image, paste, or browse</p>
+            <p class="dropzone__note">PNG, JPEG, GIF, WebP, BMP and TIFF</p>
+            <div class="row row--centre">
+              <button class="btn btn--primary" type="button" id="pick-file">Choose image…</button>
+              <button class="btn" type="button" id="camera-toggle">Use camera</button>
+            </div>
+          </div>
+          <img id="scan-preview" alt="" hidden>
+          <video id="camera" playsinline muted hidden></video>
+        </div>
+        <p class="stage__caption" id="scan-status">Nothing scanned yet.</p>
+      </div>
+
+      <div class="column column--inspector column--wide" role="region" aria-label="Scan results">
+        <h2 class="column__heading">Results</h2>
+        <ul class="results" id="results">
+          <li class="results__empty">Anything found in the image appears here.</li>
+        </ul>
+
+        <h2 class="column__heading">Options</h2>
+        <label class="field__toggle">
+          <input type="checkbox" id="scan-multiple" checked>
+          <span>Find every symbol in the image</span>
+        </label>
+        <label class="field__toggle">
+          <input type="checkbox" id="scan-hard" checked>
+          <span>Work harder on rotated or low-contrast images</span>
+        </label>
+        <div class="field spaced">
+          <label class="field__label" for="scan-formats">Restrict to</label>
+          <select id="scan-formats" multiple size="8"></select>
+          <p class="field__note">Leave empty to try every symbology.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="sheet" id="api-sheet">
+    <h2 class="sheet__title">JSON API</h2>
+    <p class="sheet__body" id="api-sheet-body"></p>
+    <pre class="code" id="api-sheet-example"></pre>
+    <form method="dialog"><button class="btn btn--primary">Close</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

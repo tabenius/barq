@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = ["crates/barq-core", "crates/barq-api", "crates/barq-cli", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "GPL-2.0-only"
+repository = "https://github.com/xyzzy/barq"
+authors = ["barq contributors"]
+
+[workspace.dependencies]
+barq-core = { path = "crates/barq-core" }
+barq-api = { path = "crates/barq-api" }
+
+# rxing 0.9 pins image to exactly 0.25.8; keep them in lockstep.
+rxing = { version = "0.9.2", default-features = false, features = [
+  "full_barcode_format_support",
+  "encoders",
+  "decoders",
+  "encoding_rs",
+  "image",
+  "image_formats",
+  "multi_barcode_readers",
+] }
+image = { version = "=0.25.8", default-features = false, features = [
+  "png", "jpeg", "gif", "webp", "bmp", "tiff",
+] }
+resvg = "0.47"
+flate2 = "1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+thiserror = "2"
+axum = { version = "0.8", features = ["multipart"] }
+tower-http = { version = "0.6", features = ["cors", "limit", "trace"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+clap = { version = "4", features = ["derive", "wrap_help"] }
+anyhow = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Keep incremental dev builds bearable despite resvg/rxing.
+[profile.dev.package."*"]
+opt-level = 2
