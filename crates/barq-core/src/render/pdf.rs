@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! PDF 1.7 writer.
 //!
 //! Hand-written rather than delegated to a PDF crate: the scene only needs

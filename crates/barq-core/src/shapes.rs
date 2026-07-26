@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Module and finder-pattern geometry.
 //!
 //! Everything here maps a cell in the module grid onto a [`Path`] in output

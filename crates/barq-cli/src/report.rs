@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Human-readable console output.
 //!
 //! Everything here goes to standard error, except the tables and decode results

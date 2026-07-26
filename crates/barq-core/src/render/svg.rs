@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! SVG writer.
 //!
 //! Also the input to the rasterisers, so anything expressible here shows up

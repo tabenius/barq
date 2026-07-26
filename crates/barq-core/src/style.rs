@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Visual styling options.
 //!
 //! All lengths are expressed in *modules*, not pixels, so a style is resolution
@@ -368,6 +368,9 @@ pub enum Preset {
     Ocean,
     /// Thermal-printer friendly: pure black, no gaps, generous quiet zone.
     Thermal,
+    /// RAGBAZ house style: full-contrast data modules with the brand's orange
+    /// ember in the finder eyes.
+    Ragbaz,
 }
 
 impl Preset {
@@ -380,6 +383,7 @@ impl Preset {
         Preset::Sunset,
         Preset::Ocean,
         Preset::Thermal,
+        Preset::Ragbaz,
     ];
 
     pub fn slug(self) -> &'static str {
@@ -392,6 +396,7 @@ impl Preset {
             Preset::Sunset => "sunset",
             Preset::Ocean => "ocean",
             Preset::Thermal => "thermal",
+            Preset::Ragbaz => "ragbaz",
         }
     }
 
@@ -405,6 +410,7 @@ impl Preset {
             Preset::Sunset => "Sunset",
             Preset::Ocean => "Ocean",
             Preset::Thermal => "Thermal",
+            Preset::Ragbaz => "RAGBAZ",
         }
     }
 
@@ -499,6 +505,27 @@ impl Preset {
                 quiet_zone: Some(6.0),
                 ..base
             },
+            // Deep ember on warm cream: recognisably RAGBAZ, and dark enough
+            // everywhere that it still reads.
+            //
+            // The obvious version of this preset put the brand's orange into the
+            // finder eyes. It does not scan, and the test suite caught it: the
+            // finder pattern's alternating dark/light run lengths *are* the
+            // detection signal, so a low-contrast eye is not decoration, it is a
+            // missing landmark. Colour goes in the data modules, where error
+            // correction and per-module sampling can absorb it.
+            Preset::Ragbaz => Style {
+                foreground: Paint::solid(Rgba::rgb(0x6E, 0x2F, 0x12)),
+                background: Paint::solid(Rgba::rgb(0xFF, 0xFC, 0xF7)),
+                module_shape: ModuleShape::Rounded,
+                corner_radius: 0.25,
+                module_gap: 0.04,
+                finder: FinderStyle {
+                    shape: FinderShape::Rounded,
+                    ..Default::default()
+                },
+                ..base
+            },
         }
     }
 }
@@ -574,6 +601,24 @@ mod tests {
         };
         let (fg, _bg) = s.resolved_paints();
         assert_eq!(fg.average(), WHITE);
+    }
+
+    #[test]
+    fn the_ragbaz_preset_holds_enough_contrast_to_detect() {
+        // Guards against reintroducing coloured finder eyes: they look good and
+        // they do not scan, because the eye's alternating run lengths *are* the
+        // detection signal. Modules and eyes alike must clear the threshold.
+        let s = Preset::Ragbaz.style();
+        let bg = s.background.average();
+        let contrast = s.foreground.average().contrast_ratio(bg);
+        assert!(contrast > 6.0, "module contrast was only {contrast:.1}:1");
+        for p in [s.finder.ring.as_ref(), s.finder.center.as_ref()]
+            .into_iter()
+            .flatten()
+        {
+            let c = p.average().contrast_ratio(bg);
+            assert!(c > 6.0, "finder contrast was only {c:.1}:1");
+        }
     }
 
     #[test]

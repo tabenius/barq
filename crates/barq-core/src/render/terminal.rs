@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Terminal output.
 //!
 //! Drawn from the module matrix rather than the scene: a terminal cell is the

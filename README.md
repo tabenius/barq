@@ -207,6 +207,50 @@ ui/                   the window (no framework, no build step)
 `barq-core` has no async, no HTTP and no GUI dependency; it is usable as a
 library on its own.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+
+- **core / api / cli** on Linux, macOS and Windows — build, test, and a smoke
+  test that encodes a code with the real binary and decodes it back.
+- **vector cross-check** — installs Ghostscript and librsvg so the
+  cross-renderer tests actually execute rather than skipping themselves.
+- **desktop app** on all three platforms, with the WebKitGTK toolchain on Linux.
+
+`.github/workflows/release.yml` fires on a `v*` tag: it builds the CLI for four
+targets, verifies each binary encodes and decodes before upload, bundles the
+desktop app, and publishes everything with checksums. Anything tagged `alpha`,
+`beta` or `rc` is marked as a pre-release.
+
+## Design language
+
+The interface follows the [RAGBAZ design system](https://github.com/tabenius)
+tokens verbatim: a warm solarized-dark ground (`#0f0f10` through `#1a1a1a` with a
+warm-tinted elevated surface), orange ember as the primary (`#ff9900` hot,
+`#f3c46c` signature), cyan-blue as the secondary, and gruvbox semantics for
+success, warning and error. Radii are square-leaning — `0px` is the default and
+rounding is reserved for buttons and pills. Borders carry the structure; shadows
+are kept minimal.
+
+The system is dark-first and defines no light palette, so the app follows suit
+rather than inventing one.
+
+Type roles come from the same tokens:
+
+| Role | Family | Used for |
+|---|---|---|
+| mono | Intel One Mono | labels, eyebrows, data, numerics, controls, code |
+| sans | Noto Sans | structure and UI copy |
+| serif | Noto Serif | prose — descriptions, notes, explanations |
+
+All three are bundled as Latin-subset variable WOFF2, 91 KB for the set. See
+[ui/fonts/](ui/fonts/).
+
+Note that the *generated symbols* still default to black on white regardless of
+the interface theme: a barcode's job is to scan, and dark-on-light is what
+scanners want. The `ragbaz` preset puts the brand into the finder eyes while
+keeping the data modules at full contrast.
+
 ## Tests
 
 ```sh
@@ -220,30 +264,31 @@ than shipping as an unreadable label.
 
 ## Licence
 
-GNU General Public License, version 2 — see [COPYING](COPYING).
+**GPL-2.0-or-later** — GNU General Public License version 2, or (at your option)
+any later version. The v2 text is in [COPYING](COPYING).
 
-### A note on dependency licences
+### Why "or later" specifically
 
 `barq` links [rxing](https://crates.io/crates/rxing), a Rust port of ZXing, which
 is **Apache-2.0 only**. The FSF considers Apache-2.0 incompatible with
 GPL-2.0-*only*: its patent-termination clause is an additional restriction that
-GPLv2 section 6 does not permit. Distributing a combined binary under
-GPL-2.0-only is therefore legally contestable.
+GPLv2 section 6 does not permit.
 
-Two ways to resolve it, whichever suits:
-
-- Relicense to **GPL-2.0-or-later** — one word in `Cargo.toml` and the SPDX
-  headers. Apache-2.0 *is* GPLv3-compatible, so recipients can take the v3
-  option and the conflict disappears.
-- Replace `rxing`. No current Rust crate covers the same 20 symbologies for both
-  encoding and decoding, so this is a large job.
+The "or later" option resolves it. Apache-2.0 *is* GPLv3-compatible, so anyone
+distributing a combined binary can take the v3 option and the conflict does not
+arise. This is the same reason most GPL projects with modern dependencies are
+"or later" rather than version-locked.
 
 Every other dependency offers an MIT or BSD option and is GPLv2-compatible:
 
 | Crate | Licence |
 |---|---|
-| rxing, rxing-one-d-proc-derive | Apache-2.0 — **see above** |
+| rxing, rxing-one-d-proc-derive | Apache-2.0 — GPLv3-compatible, hence "or later" |
 | image, resvg, usvg, tauri, clap, serde, flate2, base64 | MIT OR Apache-2.0 |
 | axum, tokio, tower-http | MIT |
 | tiny-skia | BSD-3-Clause |
 | encoding_rs | (Apache-2.0 OR MIT) AND BSD-3-Clause |
+
+The bundled Montserrat and Merriweather typefaces are SIL Open Font License
+1.1; see [ui/fonts/](ui/fonts/). The OFL permits redistribution alongside
+software of any licence and does not affect `barq`'s terms.

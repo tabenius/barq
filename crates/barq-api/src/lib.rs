@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The localhost JSON API.
 //!
 //! The same server runs whether `barq` was started as a GUI or from the command

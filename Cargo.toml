@@ -6,7 +6,7 @@ members = ["crates/barq-core", "crates/barq-api", "crates/barq-cli", "src-tauri"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.82"
-license = "GPL-2.0-only"
+license = "GPL-2.0-or-later"
 repository = "https://github.com/xyzzy/barq"
 authors = ["barq contributors"]
 

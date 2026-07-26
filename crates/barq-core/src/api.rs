@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The request/response shapes shared by the HTTP API, the CLI and the Tauri
 //! commands, plus the two entry points that execute them.
 //!

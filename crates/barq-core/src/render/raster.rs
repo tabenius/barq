@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Raster output: PNG, WebP, GIF, JPEG, BMP and TIFF.
 //!
 //! Rasterising goes through the SVG writer and `resvg` rather than a second

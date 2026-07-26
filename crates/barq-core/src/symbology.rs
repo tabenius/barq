@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The symbology catalogue: identity, capabilities and content rules.
 //!
 //! Everything a caller needs to build a sensible UI (which knobs apply, what

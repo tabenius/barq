@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Output backends.
 //!
 //! Every backend consumes the same [`Scene`], so SVG, PDF, EPS and the

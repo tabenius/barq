@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! A tiny resolution-independent vector scene.
 //!
 //! Every renderer — SVG, PDF, EPS and (via SVG) the rasterisers — consumes this

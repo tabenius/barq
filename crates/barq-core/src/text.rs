@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Base-14 font metrics.
 //!
 //! PDF and PostScript can use the standard 14 fonts without embedding anything,

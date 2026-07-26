@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The desktop app.
 //!
 //! The window talks to `barq-core` over Tauri's IPC, and the same JSON API the

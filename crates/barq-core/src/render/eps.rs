@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Encapsulated PostScript writer.
 //!
 //! EPS is what print shops and older RIPs still ask for. PostScript has no

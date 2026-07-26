@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Scanning: image or camera frame → decoded payloads.
 //!
 //! The decoder reads more symbologies than the encoder writes (MaxiCode, Micro

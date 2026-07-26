@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Command-line surface.
 //!
 //! Style flags are collected into a JSON patch rather than a `Style` struct, so

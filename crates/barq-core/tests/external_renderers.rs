@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Cross-checks the vector backends against renderers we did not write.
 //!
 //! The unit tests can only prove that the PDF and EPS writers emit the

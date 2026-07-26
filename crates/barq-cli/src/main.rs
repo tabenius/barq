@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! `barq` — command-line barcode and QR generator, scanner and API server.
 //!
 //! The CLI is a thin shell over `barq-core`: every flag maps onto a field of
